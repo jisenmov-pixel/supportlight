@@ -2,7 +2,7 @@
 // 둘 다 주소(?lang= · ?for=creator)에 남기고 다른 페이지로 가는 링크([data-page])에도 붙인다. 처음 온 사람은 비즈니스
 // 문의 메일 주소는 여기 한 곳. 따옴표 안에 넣으면 세 페이지의 사전 신청 버튼이 모두 살아난다. 비어 있으면 버튼은 흐린 '신청 준비 중'(<html class="shut">, site.css)이 되고,
 // 신청을 받는다고 적은 문장은 그 태그의 data-off(한국어) · data-off-en(영어)으로 바뀌며 '문의 메일 준비 중'이 보인다
-const CONTACT_EMAIL = '';
+const CONTACT_EMAIL = 'jisenmov@gmail.com';
 (() => {
   const $ = s => [...document.querySelectorAll(s)], root = document.documentElement, texts = $('[data-en]'), labelled = $('[data-en-label]');
   // 메일 제목은 data-mail 값으로 나눈다: 비어 있으면 편집 서비스, class 묶음(마스터 클래스 + 스킬 파일), class-only 마스터 클래스만, skill-only 스킬 파일만
