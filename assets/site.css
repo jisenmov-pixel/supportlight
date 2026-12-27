@@ -485,14 +485,33 @@ main .fee .btn{display:block;margin-top:0;text-align:center}.fee .has{margin-bot
 #class{padding-top:0}#class h2{font-size:clamp(1.875rem,4.2vw,3.5rem)}#class .more{display:inline-block;margin-top:14px;color:var(--fg);font-weight:700;text-underline-offset:4px}
 @media(max-width:799px){.solo{max-width:480px}.solo li{grid-template-columns:minmax(0,1fr) auto}.solo li div{grid-column:1/-1}.fees{max-width:480px;margin-top:30px}.fee{grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 20px 24px;border-radius:30px}.has{font-size:1.0625rem;margin-top:16px;padding-top:16px}#learn{padding-bottom:64px}}
 
+/* 시험 제작 한 편 무료(2026-12-26): 첫 화면의 초록 알약(.gift)이 바로 아래 카드(#free)로 이어진다. .mini = 가격 페이지의 짧은 안내 */
+.gift{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:16px;padding:0 20px 0 24px;border-radius:99px;background:var(--leaf);color:var(--ink);font-size:1.1875rem;font-weight:800;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.gift svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#free{padding:88px 0 0}
+.free{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px 56px;padding:56px 64px;border-radius:44px;background:var(--leaf);color:var(--ink);text-align:left}
+.free .chip{padding:5px 15px;background:var(--ink);color:#fff;font-size:1.0625rem}
+.free h2{margin:18px 0 14px;font-size:min(3.6vw,2.875rem);line-height:1.16}.free h2 span{display:block}
+.free p{font-size:1.1875rem;letter-spacing:-.02em;text-wrap:pretty}.free .btn{margin-top:24px}
+.free ul{margin:0;padding:0;list-style:none;font-size:1.125rem;font-weight:600;letter-spacing:-.02em;line-height:1.5;text-wrap:pretty}
+.free li{padding:16px 0;border-top:2px solid rgba(23,19,31,.18)}.free li:first-child{border-top:0}
+.free.mini{grid-template-columns:minmax(0,1fr) auto;margin-top:20px;padding:28px 32px;border-radius:36px}
+.free.mini h2{margin:0 0 6px;font-size:1.625rem}.free.mini p{font-size:1.0625rem}.free.mini p a{color:inherit;font-weight:700;text-underline-offset:3px}.free.mini .btn{margin:0;white-space:nowrap}
+@media(max-width:799px){
+ .gift{margin-top:14px;font-size:1.0625rem}#free{padding:12px 0 0}
+ .free{grid-template-columns:minmax(0,1fr);gap:18px;padding:26px 22px 14px;border-radius:28px}.free h2{margin:12px 0 10px;font-size:min(7.7vw,2.25rem)}.free p{font-size:1.0625rem}.free .chip{font-size:.8125rem}.free .btn{margin-top:18px}
+ .free ul{font-size:1.0625rem}.free li{padding:13px 0}.free li:first-child{border-top:2px solid rgba(23,19,31,.18)}
+ .free.mini{grid-template-columns:minmax(0,1fr);max-width:480px;margin:12px auto 0;padding:22px 20px 24px}.free.mini .btn{justify-self:start}
+}
+
 /* ── 어두운 화면 ── 바탕·글자·앱 화면만 어둡게 하고, 색 카드(노랑 = 나, 보라 = 서포트라이트)와 그림은 밝은 화면과 같은 색으로 둔다 */
 @media(prefers-color-scheme:dark){
  :root{--page:#0f0c15;--glass:rgba(15,12,21,.88);--fg:#f3f0f8;--soft:#b9b1c9;--btn:#f3f0f8;--on-btn:#17131f;--btn-h:#d5cce6;--face:#211a2f;--quiet:#372e4b;--deep:#1d1729;--violet:#ab94ff}
  body{color:var(--fg)}
  :focus-visible{outline-color:var(--violet)}
  /* 색 카드 안은 밝은 화면의 값으로 되돌린다: 노랑·분홍·하늘 위에는 먹색 글자와 먹색 버튼 */
- .duo article,.you,.plan,.fee:not(.dk),#apply,.ls:not(.dk),.box,.paper{--fg:#17131f;--soft:#4d4757;--btn:#17131f;--on-btn:#fff;--btn-h:#3a3348;color:var(--ink)}
- :is(.duo article,.you,.plan,.fee:not(.dk),#apply,.ls:not(.dk),.box) :focus-visible{outline-color:var(--ink)}
+ .duo article,.free,.you,.plan,.fee:not(.dk),#apply,.ls:not(.dk),.box,.paper{--fg:#17131f;--soft:#4d4757;--btn:#17131f;--on-btn:#fff;--btn-h:#3a3348;color:var(--ink)}
+ :is(.duo article,.free,.you,.plan,.fee:not(.dk),#apply,.ls:not(.dk),.box) :focus-visible{outline-color:var(--ink)}
  .ours :focus-visible,.dk :focus-visible{outline-color:#fff}
  /* 노란 카드 안의 앱 화면(링크 칸, 메일)은 다시 어둡다 */
  .you :is(.pill,.win){--fg:#f3f0f8;--soft:#b9b1c9;--btn:#f3f0f8;--on-btn:#17131f;color:var(--fg)}

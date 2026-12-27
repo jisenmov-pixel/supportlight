@@ -5,11 +5,12 @@
 const CONTACT_EMAIL = 'jisenmov@gmail.com';
 (() => {
   const $ = s => [...document.querySelectorAll(s)], root = document.documentElement, texts = $('[data-en]'), labelled = $('[data-en-label]');
-  // 메일 제목은 data-mail 값으로 나눈다: 비어 있으면 편집 서비스, class 묶음(마스터 클래스 + 스킬 파일), class-only 마스터 클래스만, skill-only 스킬 파일만
+  // 메일 제목은 data-mail 값으로 나눈다: 비어 있으면 편집 서비스, class 묶음(마스터 클래스 + 스킬 파일), class-only 마스터 클래스만, skill-only 스킬 파일만, free 시험 제작 한 편 무료(본문 틀 BODY 도 함께 넣는다)
   const SUBJECT = {
-    ko: {'': '[서포트라이트] 사전 신청', 'class': '[서포트라이트 마스터 클래스] 사전 신청: 마스터 클래스 + 스킬 파일', 'class-only': '[서포트라이트 마스터 클래스] 사전 신청: 마스터 클래스만', 'skill-only': '[서포트라이트 마스터 클래스] 사전 신청: 스킬 파일만'},
-    en: {'': '[SupportLight] Early sign-up', 'class': '[SupportLight Master Class] Early sign-up: Master Class + Skill Files', 'class-only': '[SupportLight Master Class] Early sign-up: Master Class only', 'skill-only': '[SupportLight Master Class] Early sign-up: Skill files only'}
+    ko: {'': '[서포트라이트] 사전 신청', 'class': '[서포트라이트 마스터 클래스] 사전 신청: 마스터 클래스 + 스킬 파일', 'class-only': '[서포트라이트 마스터 클래스] 사전 신청: 마스터 클래스만', 'skill-only': '[서포트라이트 마스터 클래스] 사전 신청: 스킬 파일만', 'free': '[서포트라이트] 무료 한 편 신청'},
+    en: {'': '[SupportLight] Early sign-up', 'class': '[SupportLight Master Class] Early sign-up: Master Class + Skill Files', 'class-only': '[SupportLight Master Class] Early sign-up: Master Class only', 'skill-only': '[SupportLight Master Class] Early sign-up: Skill files only', 'free': '[SupportLight] Free video request'}
   };
+  const BODY = {ko: {free: '하시는 일: \r\n알리고 싶은 것: \r\n원본 영상(첨부 또는 공유 링크): \r\n'}, en: {free: 'What you do: \r\nWhat you want people to know: \r\nYour raw clips (attach or share a link): \r\n'}};
   if (CONTACT_EMAIL) {
     $('[data-contact]').forEach(a => { a.href = 'mailto:' + CONTACT_EMAIL; a.removeAttribute('role'); a.removeAttribute('aria-disabled'); });
     $('[data-contact-note]').forEach(e => e.hidden = true);
@@ -30,8 +31,8 @@ const CONTACT_EMAIL = 'jisenmov@gmail.com';
     root.lang = lang; root.dataset.for = who;
     texts.forEach(e => e.textContent = e.dataset[lang]);
     labelled.forEach(e => e.setAttribute('aria-label', e.dataset[lang + 'Label']));
-    $('[data-mail][href]').forEach(a => a.href = a.href.split('?')[0] + '?subject=' + encodeURIComponent(SUBJECT[lang][a.dataset.mail]));
-    $('[data-page]').forEach(a => a.href = a.dataset.page + '?lang=' + lang + (who === 'creator' ? '&for=creator' : ''));
+    $('[data-mail][href]').forEach(a => a.href = a.href.split('?')[0] + '?subject=' + encodeURIComponent(SUBJECT[lang][a.dataset.mail]) + (BODY[lang][a.dataset.mail] ? '&body=' + encodeURIComponent(BODY[lang][a.dataset.mail]) : ''));
+    $('[data-page]').forEach(a => { const [page, hash] = a.dataset.page.split('#'); a.href = page + '?lang=' + lang + (who === 'creator' ? '&for=creator' : '') + (hash ? '#' + hash : ''); });
     $('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     $('.aud button').forEach(b => b.setAttribute('aria-pressed', b.dataset.for === who));
     // 각주: 지금 보이는 본문에 나온 순서로 번호를 다시 매기고, 본문에 없는 각주는 숨긴다(인플루언서 화면에는 가격 비교가 없다)

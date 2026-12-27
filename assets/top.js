@@ -2,7 +2,7 @@
    열린 뒤에는 되돌려, 각주를 보고 뒤로 가면 읽던 자리로 간다. */
 (h => {
   h.scrollRestoration = 'manual';
-  if (location.hash) try { h.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  if (location.hash && !(location.hash === '#free' && performance.getEntriesByType('navigation')[0]?.type === 'navigate')) try { h.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   addEventListener('load', () => setTimeout(() => h.scrollRestoration = 'auto', 100));
   addEventListener('pagehide', () => h.scrollRestoration = 'manual');
   addEventListener('pageshow', e => { if (e.persisted) { scrollTo(0, 0); h.scrollRestoration = 'auto'; } });
